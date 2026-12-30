@@ -1,0 +1,19 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package.json ./
+RUN npm install
+
+COPY . .
+
+# Vite dev server needs .env file for import.meta.env to work
+# This script runs at container start, so VITE_API_URL from docker-compose is picked up
+RUN echo '#!/bin/sh' > /app/start.sh && \
+    echo 'echo "VITE_API_URL=${VITE_API_URL}" > /app/.env' >> /app/start.sh && \
+    echo 'npx vite --host 0.0.0.0 --port 5173' >> /app/start.sh && \
+    chmod +x /app/start.sh
+
+EXPOSE 5173
+
+CMD ["/bin/sh", "/app/start.sh"]

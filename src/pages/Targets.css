@@ -1,0 +1,201 @@
+.targets-page {
+  max-width: 900px;
+}
+
+.targets-selector {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.targets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.target-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.3s ease, box-shadow 0.2s ease;
+}
+
+.target-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.target-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.target-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.target-card-icon.income-icon {
+  background: rgba(0, 184, 148, 0.12);
+  color: #00b894;
+}
+
+.target-card-icon.expense-icon {
+  background: rgba(225, 112, 85, 0.12);
+  color: #e17055;
+}
+
+.target-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.target-input-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.target-currency {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.target-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-body);
+  transition: border-color 0.2s ease, background-color 0.3s ease;
+}
+
+.target-input:focus {
+  outline: none;
+  border-color: #6c5ce7;
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+.target-actual {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--border-color);
+  margin-bottom: 12px;
+}
+
+.target-actual-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.target-actual-value {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.target-actual-value.income {
+  color: #00b894;
+}
+
+.target-actual-value.expense {
+  color: #e17055;
+}
+
+.target-progress-section {
+  margin-top: 4px;
+}
+
+.target-progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.target-progress-amounts {
+  font-weight: 600;
+}
+
+.target-progress-track {
+  height: 8px;
+  background: var(--bg-bar-track);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.target-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.target-progress-fill.income {
+  background: linear-gradient(90deg, #00b894, #00cec9);
+}
+
+.target-progress-fill.expense {
+  background: linear-gradient(90deg, #f1c40f, #f39c12);
+}
+
+.target-progress-fill.over {
+  background: linear-gradient(90deg, #e17055, #d63031);
+}
+
+.target-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.target-status.achieved {
+  color: #00b894;
+}
+
+.target-status.exceeded {
+  color: #e17055;
+}
+
+.target-status.remaining {
+  color: var(--text-muted);
+}
+
+.targets-save-section {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.targets-save-btn {
+  min-width: 160px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .targets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .targets-selector {
+    flex-direction: column;
+  }
+}
